@@ -1,5 +1,5 @@
 plugins {
-    id("java")
+    application
 }
 
 group = "org.example"
@@ -9,11 +9,25 @@ repositories {
     mavenCentral()
 }
 
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+application {
+    mainClass.set("org.example.Example")
+}
+
+sourceSets.main {
+    java.exclude("org/example/visitor/ClassPrinter.java")
+    resources.exclude("*.jar", "*.kt")
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+}
+
 dependencies {
-    implementation("org.ow2.asm:asm:9.5")
-    implementation("org.ow2.asm:asm-tree:9.5")
-    implementation("org.ow2.asm:asm-analysis:9.5")
-    implementation("org.ow2.asm:asm-util:9.5")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.19.2")
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
